@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Coiny&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Irish+Grover&family=Knewave&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lilita+One&family=Maiden+Orange&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nosifer&family=Noto+Serif+Dives+Akuru&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200..700&family=Righteous&family=Sansita:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <title>Photography website</title>
+  <style>
+    html {
+    scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: white;
+      min-height: 2000px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding:15px 40px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .judul strong {
+      font-family: "Libre Baskerville", serif;
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    .judul small {
+      font-family: "Montserrat", sans-serif;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+    }
+    nav {
+      display: flex;
+      gap: 40px;      
+    }
+
+    nav a {
+      font-family: "Montserrat", sans-serif;
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+    }
+
+    .social-icons img {
+      width: 45px;
+      height: 45px;
+    }
+
+    .btn-dark {
+      font-family: "Montserrat", sans-serif;
+      background-color: black;
+      color: white;
+      border: none;
+      text-decoration: none;
+      height: 23px;
+      width: 90px;
+      padding: 10px 20px;
+      border-radius: 60px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+   .btn-text {
+    margin-left: 7px;
+   }
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h1 {
+      font-family: "Libre Baskerville", serif;
+      font-weight: 700;
+      font-size: 65px;
+      line-height: 1;
+      margin-top: 20px;
+    }
+
+    .hero h1 span {
+      display: block;
+    }
+
+    .hero img {
+      position: absolute;
+      top: 330px;
+      left: 60%;
+      transform: translateX(-50%);
+      width: 150%;          /* Ukuran sedikit lebih besar */
+      max-width: 320px;    /* Naikin dari 200px ke 260px */
+      z-index: 1;
+    }
+
+    .subtext {
+      font-family: "Montserrat", sans-serif;
+      margin-top: -20px;
+      font-size: 23px;
+      color: #444;
+    }
+
+    .btn-yellow {
+      font-family: "Montserrat", sans-serif;
+      margin-top: 30px;
+      background-color: #ffdb00;
+      color: black;
+      border: none;
+      padding: 12px 24px;
+      width: 235px;
+      font-size: 16px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .about-section {
+      padding: 80px 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .about-text {
+      max-width: 700px;
+      margin-top: 110px;
+      margin-left: -240px;
+    }
+    .about-text h1 {
+      font-family: "Libre Baskerville", serif;
+      font-size: 34px;
+      margin-bottom: 0.3em;
+      font-weight: 400;
+    }
+
+    p.introA {
+      margin-top: 19px;
+    line-height: 1.5;
+      max-width: 440px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.3em;
+      margin-bottom: 1em;
+      color: #555;
+    }
+    p.introB {
+      margin-top: 32px;
+      line-height: 1.5;
+      max-width: 440px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.3em;
+      margin-bottom: 1.5em;
+      color: #555;
+    }
+  
+      .section {
+  border-top: 1.8px solid rgba(214, 215, 221, 1);
+  padding: 2px 0;
+  width: 450px;
+ 
+}
+
+.section-title {
+  width: 450px;
+   font-family: "Montserrat", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: bold;
+}
+.section-title::before {
+  width: 450px;
+}
+    .section-title:hover {
+      color: #ffdb00;
+    }
+
+    .section-content {
+      line-height: 1.4;
+      font-family: "Montserrat", sans-serif;
+      display: none;
+      margin-bottom: 18px;
+      font-size: 0.93em;
+      color: #555;
+    }
+
+    .section.open .section-content {
+      display: block;
+    }
+
+    .arrow {
+      font-size: 40px;
+      font-weight: 400;
+      transition: transform 0.3s ease;
+    }
+
+    .section.open .arrow {
+      transform: rotate(45deg);
+    }
+
+     .photo-container {
+      position: relative;
+      width: 500px;
+      height: 700px;
+    }
+
+    .highlight-yellow {
+      left: 95px;
+      position: absolute;
+      width: 530px;
+      height: 700px;
+      background-color: rgba(254, 228, 0, 1);
+      top: 15px;     /* Geser sedikit ke atas */
+      right: -1px;   /* Geser sedikit ke kanan */
+      z-index: 0;
+    }
+
+    .photo-container img {
+      position: relative;
+      width: 530px;
+      height: 700px;
+      top: 30px;
+      left: 80px;
+      z-index: 1;
+      display: block;
+    }
+    .bintang {
+  position: absolute;
+  top: -10px;
+  left: -60px;
+  right: 0;
+  width: 110px;     /* ubah ukuran sesuai keinginan */
+  height: 110px;
+  z-index: 2;
+}
+.bintang img {
+  width: 100%;
+  height: auto;
+}
+
+#portfolio {
+  margin-top: 45px;
+  background-color: #f8f8f8;
+  padding: 40px 10px;
+  padding-top: 40px;
+  padding-bottom: 100px; 
+}
+
+#portfolio h2 {
+  position: relative;
+  font-size: 32px;
+  font-weight: 400;
+  top: 64px;
+  text-align: center;
+  font-family: 'Libre Baskerville', serif;
+  margin: 0;
+}
+
+.portfolio-gallery {
+  display: flex;
+  gap: 15px;
+  margin-top: 100px;
+}
+
+.photo-large {
+  flex: 2;
+  height: 580px;
+  width: 200px;
+  margin-left: 20px;
+  object-fit: cover;
+}
+
+.photo-tall {
+  flex: 1;
+  margin-right: 20px;
+  height: 580px;
+  width: 300px;
+  object-fit: cover;
+  aspect-ratio: 9 / 16;
+}
+.vertical-photos {
+  margin-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Jarak antar gambar */
+  max-width: 415px;
+}
+
+.photo-9 {
+  width: 415px;
+  height: 300px;
+  margin-top: 13px; 
+}
+.photo-24 {
+  width: 415px;
+  height: 100px;
+}
+
+.photo-20 {
+  height: 300px;
+}
+.container {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px;
+    margin-top: -1196px;
+    margin-right: 62px;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 10px;
+    max-width: 800px;
+  }
+
+  .gallery img {
+    display: block;
+    object-fit: cover;
+  }
+
+  .photo-1 {
+    grid-column: span 2;
+    width: 863px;
+    height: 610px;
+    margin-top: -2px;
+  }
+
+  .photo-10 {
+    width: 430px;
+    height: 317px;
+  }
+
+  .photo-12 {
+    width: 420px;
+    height: 240px;
+  }
+
+  .photo-11 {
+    margin-top: 5px;
+    width: 430px;
+    height: 226px;
+  }
+
+  .photo-13 {
+    margin-top: -75px;
+    width: 420px;
+    height: 306px;
+  }
+  #testimonial-section {
+      color: #000;
+      padding: 50px 20px;
+    }
+
+     .header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px; 
+  margin-bottom: 40px; 
+}
+ .testimonial-title {
+     font-weight: 400;
+      margin-top: 33px;
+      font-family: 'Libre Baskerville', serif;
+      font-size: 32px;
+      margin-left: -5px;
+}
+
+.header-icon {
+    margin-bottom: -3px;
+      margin-left: 8px;
+      width: 55px;
+      width: 55px;
+}
+
+
+.indicator {
+  margin-left: 0; /* hilangkan margin-left sebelumnya */
+  gap: 8px;
+  /* tetap pakai flex */
+  display: flex;
+}
+
+ .testimonial-section {
+  padding: 60px 0; /* Hapus padding kiri-kanan */
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+  position: relative;
+}
+
+    .testimonial-cards {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-top: -30px;
+    }
+
+    .testimonial-card {
+      flex: 1;
+      min-width: 400px;
+      max-width: 415px;
+      border: 2px solid rgba(34, 32, 33, 1);
+      padding: 20px;
+      background-color: #fff;
+      box-sizing: border-box;
+    }
+
+    .testimonial-content.tall-content {
+      height: 225px;
+      padding-bottom: 20px;
+    }
+
+    .testimonial-card p {
+      font-size: 18.2px;
+      font-family: 'Libre Baskerville', serif;
+      margin-top: 5px;
+      line-height: 1.8;
+
+    }
+
+    .testimonial-card strong {
+      display: block;
+      font-weight: 600;
+      font-size: 14.5px;
+      font-family: "Montserrat", sans-serif;
+      margin-top: 35px;
+    }
+
+    .testimonial-card .job-title {
+      line-height: 1.8;
+      font-weight: 400;
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      color: black;
+    }
+    
+    .indicator div {
+      width: 12px;
+      height: 12px;
+      border: 2px solid #000;
+      border-radius: 2px;
+      background-color: transparent;
+      cursor: pointer;
+    }
+
+    .indicator .active {
+      background-color: rgba(254, 228, 0, 1);
+    }
+
+    @media (max-width: 768px) {
+      .testimonial-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .testimonial-card {
+        max-width: 90%;
+      }
+      .indicator {
+        margin-left: 0; 
+        justify-content: center;
+      }
+    }
+  
+      #contact {
+      margin-top: 50px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 80px 40px;
+      background-color: #222021;
+      align-items: center;
+    }
+
+    .contact-text {
+      flex: 1;
+      min-width: 500px;
+      max-width: 500px;
+    }
+    .kilap {
+      position: absolute;
+      margin-top: 35px;
+      margin-left: 23px;
+      width: 80px;  /* Sesuaikan ukuran gambar kilap */
+      height: 80px;
+    }
+    .contact-text h2 {
+      margin-top: 90px;
+      font-family: 'Libre Baskerville', serif;
+      font-size: 53px;
+      margin-bottom: 20px;
+      margin-left: 80px;
+      color: white;
+    }
+
+    .contact-text h2 span {
+      color: rgba(254, 228, 0, 1);
+    }
+
+    .contact-text p {
+      margin-left: 80px;
+      font-size: 19.6px;
+      line-height: 1.5;
+      font-weight: 300;
+      font-family: "Montserrat", sans-serif;
+      color: rgba(214, 215, 221, 1);
+    }
+
+    .contact-form {
+      padding-right: 120px;
+      flex: 1;
+      min-width: 400px;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 40px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 12px;
+      background-color: #222021;
+      resize: none;
+      color: rgba(214, 215, 221, 1);
+     
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      margin-left: 20px;
+      color: rgba(214, 215, 221, 1);
+    }
+
+    .contact-form button {
+      padding: 12px;
+      background-color: rgba(254, 228, 0, 1);
+      border: 1px;
+      color: rgba(34, 32, 33, 1);
+      height: 48px;
+      top: 50%;
+      font-weight: 530;
+      font-size: 14px;
+      text-align: center;
+      border-radius: 60px 60px;
+      font-family: "Montserrat", sans-serif;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .contact-form button:hover {
+      background-color: #fdd835;
+    }
+     .input-wrapper {
+        position: relative;
+        margin-bottom: 8px;
+    }
+
+.input-name input {
+  -webkit-border-top-left-radius: 22px;
+  -webkit-border-top-right-radius: 22px;
+  -moz-border-radius-topleft: 22px;
+  -moz-border-radius-topright: 22px;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+  height: 47px;
+  width: 100%;
+  padding: 12px 16px;
+  padding-right: 40px; /* space for the icon */
+  font-size: 15px;
+  font-family: "Montserrat", sans-serif;
+  border: 1px solid rgba(214, 215, 221, 1);
+  box-sizing: border-box;
+}
+
+.input-email input {
+  border-radius: 0px;
+  height: 47px;
+  width: 100%;
+  padding: 12px 16px;
+  padding-right: 40px; /* space for the icon */
+  font-size: 15px;
+  font-family: "Montserrat", sans-serif;
+  border: 1px solid rgba(214, 215, 221, 1);
+  box-sizing: border-box;
+}
+
+.input-phone input {
+border-radius: 0px;
+  height: 47px;
+  width: 100%;
+  padding: 12px 16px;
+  padding-right: 40px; /* space for the icon */
+  font-size: 15px;
+  font-family: "Montserrat", sans-serif;
+  border: 1px solid rgba(214, 215, 221, 1);
+  box-sizing: border-box;
+}
+
+.input-field textarea {
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  height: 260px;
+  width: 100%;
+  padding: 12px 16px;
+  padding-right: 40px;
+  border: 1px solid rgba(214, 215, 221, 1);
+  box-sizing: border-box;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 20px;
+  border-bottom-left-radius: 20px;
+  resize: none;
+  vertical-align: top; /* penting */
+}
+
+.input-field input {
+  padding-top: 12px;
+  padding-bottom: auto;
+  line-height: 1.4;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 25px;
+  height: 30px;
+}
+
+    footer {
+      background-color: rgba(34, 32, 33, 1);
+      color: rgba(214, 215, 221, 1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      border-top: 1px solid rgba(214, 215, 221, 1);
+    }
+    .footer-left p {
+      font-weight: 200;
+      margin-left: 20px;
+    }
+
+    .footer-right a {
+      color: rgba(214, 215, 221, 1);
+      text-decoration: none;
+      margin-right: 20px;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    @media (max-width: 768px) {
+      .contact-section {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-form {
+        margin-top: 20px;
+      }
+    }
+</style>
+</head>
+
+<body>
+   <header>
+    <nav>
+        <a href="#about">About</a></li>
+        <a href="#portfolio">Portfolio</a></li>
+        <a href="#testimonial-section">Testimonials</a></li>
+    </nav>
+    <div class="judul">
+      <strong>Oliver Bennett</strong><br />
+      <small>STREET PHOTOGRAPHY</small>
+    </div>
+    <div class="social-icons">
+  <a href="https://www.facebook.com/share/1AoirQQNsF/" target="_blank" rel="noopener noreferrer">
+    <img src="facebook.png" alt="Facebook" />
+  </a>
+  <a href="https://www.instagram.com/oliverbennett_321?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">
+    <img src="instagram.png" alt="Instagram" />
+  </a>
+  <a href="https://x.com/obphotograph_" target="_blank" rel="noopener noreferrer">
+    <img src="twitter.png" alt="Twitter" />
+  </a>
+  <a href="#contact" class="btn-dark"><span class="btn-text">Let's Talk</span></a>
+</div>
+  </header>
+    <section class="hero">
+    <h1>
+      <span>Urban stories</span>
+      <span class="underline">through the lens</span>
+      <img src="coretan.png" alt="coretan">
+    </h1>
+    <div class="subtext">Capturing the unseen rhythms of the city.</div>
+    <button class="btn-yellow">Discover my Journey</button>
+  </section>
+      <div style="margin-top: -30px;">
+        <img src="photo1.jpeg" style="width: 430px; height: 520px; margin-left: 38px;">
+        <img src="photo2.jpeg" style="width: 430px; height: 520px; margin-left: 12px;">
+        <img src="photo15.jpeg" style="display: inline-block; vertical-align: top; position: relative; margin-left: 12px;">
+        <img src="photo4.jpg" style="width: 400px; height: 278px; display: block; position: relative; margin-top: -283px; margin-left: 930px;">
+      </div>
+  <section id="about" class="about-section">
+  <div style="display: flex; gap: 40px; align-items: flex-start;">
+    <div class="about-text" style="flex: 1; margin-top: 100px;">
+    <h1>Hello! I'm Oliver Bennett</h1>
+      <p class="intro">
+        <p class="introA">A connoisseur of cityscapes and a <br>
+                        storyteller through the lens, based in the <br>
+                        vibrant heart of London.</p>
+        <p class="introB">With over a decade of experience, I have<br>
+                        been capturing the essence of urban life,<br>
+                         one frame at a time.</p>
+
+      </p>
+  <div class="section" onclick="toggleSection(this)">
+    <div class="section-title">My Journey <span class="arrow">+</span></div>
+    <div class="section-content">My photography journey began on the bustling streets of London, starting as a hobby and quickly blossoming into a fervent passion.</div>
+  </div>
+
+  <div class="section" onclick="toggleSection(this)">
+    <div class="section-title">My Philosophy <span class="arrow">+</span></div>
+    <div class="section-content">I believe every city has a soul, and my work strives to uncover and share that unique spirit with the world.</div>
+  </div>
+
+  <div class="section" onclick="toggleSection(this)">
+    <div class="section-title">Accolades and Experiences <span class="arrow">+</span></div>
+    <div class="section-content">Over the years, I've been honored with several awards and featured in exhibitions across Europe, celebrating the vibrancy of metropolitan life.</div>
+  </div>
+
+  <div class="section" onclick="toggleSection(this)">
+    <div class="section-title">Beyond the Lens <span class="arrow">+</span></div>
+    <div class="section-content">When I'm not shooting, I mentor aspiring photographers and explore other art forms that influence my visual storytelling.</div>
+  </div>
+  </div>
+  <div class="photo-container">
+  <div class="highlight-yellow"></div>
+  <img src="photo17.png" alt="Foto">
+  <div class="bintang">
+    <img src="bintang.png" alt="Bintang">
+  </div>
+</div>
+</section>
+<section id="portfolio">
+  <h2>Some of my latest shots</h2>
+  <div class="portfolio-gallery">
+    <img src="photo6.png" alt="Photo 1" class="photo-large">
+    <img src="photo7.jpeg" alt="Photo 2" class="photo-tall">
+  </div>
+ <div class="vertical-photos">
+  <img src="photo9.png" class="photo-9">
+  <img src="photo24.jpg" class="Photo-24">
+  <img src="photo20.jpeg" class="Photo-20">
+</div>
+
+<div class="container">
+    <div class="gallery">
+      <img src="photo23.png" class="photo-1" alt="photo 1">
+      <img src="photo10.jpg" class="photo-10" alt="photo 10">
+      <img src="photo12.png" class="photo-12" alt="photo 12">
+      <img src="photo11.png" class="photo-11" alt="photo 11">
+      <img src="photo13.png" class="photo-13" alt="photo 13">
+    </div>
+  </div>
+</section>
+<section id="testimonial-section">
+  <div class="header-row">
+  <h2 class="testimonial-title">Testimonial <img src="senyum.png" class="header-icon"></h2>
+  <div class="testimonial-indicators indicator">
+    <div class="active" onclick="showTestimonials(0)"></div>
+    <div onclick="showTestimonials(1)"></div>
+    <div onclick="showTestimonials(2)"></div>
+    <div onclick="showTestimonials(3)"></div>
+  </div>
+</div>
+
+    <div class="testimonial-cards" id="testimonialContainer">
+      <!-- Testimonial cards will be injected here -->
+    </div>
+  </div>
+  </section>
+</section>
+<section id="contact">
+<div class="contact-text">
+   <img src="kilap.png" class="kilap">
+   <h2><span>I’d love</span> to hear <br>from you.</h2>
+    <p>Whether you're interested in booking a photoshoot or just want to say hello, feel free to drop me a message.</p>
+  </div>
+  <form class="contact-form">
+    <div class="input-wrapper input-name">
+      <input type="text" placeholder="Full name" required>
+      <img src="bintang2.png" alt="icon" class="input-icon">
+    </div>
+
+    <div class="input-wrapper input-email">
+      <input type="email" placeholder="Email Address" required>
+      <img src="bintang2.png" alt="icon" class="input-icon">
+    </div>
+
+    <div class="input-wrapper input-phone">
+      <input type="tel" placeholder="Phone Number" required>
+      <img src="bintang2.png" alt="icon" class="input-icon">
+    </div>
+    
+    <div class="input-wrapper input-field">
+      <textarea name="message" placeholder="Input Field" required></textarea>
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+  </section>
+    <footer>
+       <div class="footer-left">
+        <p>All rights reserved. 2024.</p>
+       </div>
+      <div class="footer-right">
+        <a href="#">Privacy</a>
+        <a href="#">Cookies</a>
+        <a href="#">Terms</a>
+      </div>
+</footer>
+
+<script>
+    const testimonials = [
+      [
+        {
+          text: "Thanks to Oliver, our event looked amazing. His shots captured every meaningful moment with emotion and elegance.",
+          name: "Carlos Rivera",
+          title: "Event Organizer"
+        },
+        {
+          text: "The branding session with Oliver resulted in stunning visuals that reflect our identity perfectly. Highly recommend!",
+          name: "Amelia Rose",
+          title: "Creative Director"
+        },
+        {
+          text: "He doesn't just take photos — he creates experiences. Working with him is always smooth and inspiring.",
+          name: "Nathan Lee",
+          title: "Startup Founder"
+        }
+      ],
+      [
+        {
+          text: "Oliver's unique eye for urban landscapes has brought our campaign to life. His ability to capture the soul of the city is unparalleled.",
+          name: "Emily Clark",
+          title: "Marketing Director - Cityscape Magazine"
+        },
+        {
+          text: "I hired Oliver for a personal photoshoot, and he exceeded all expectations. His work is not just photography; it's storytelling at its finest.",
+          name: "Liam Thompson",
+          title: "Entrepreneur"
+        },
+        {
+          text: "Oliver's workshop opened my eyes to the beauty of urban photography. His guidance and techniques were invaluable. A true master of his craft!",
+          name: "Sarah Jenkins",
+          title: "Aspiring Photographer"
+        }
+      ],
+      [
+        {
+          text: "Oliver mentored me personally, and I learned more in a week than months of online courses. He’s incredibly talented and kind.",
+          name: "Maya Lin",
+          title: "Photography Student"
+        },
+        {
+          text: "His travel photography makes you feel like you're right there. Vivid, emotional, and perfectly composed.",
+          name: "David Kim",
+          title: "Travel Blogger"
+        },
+        {
+          text: "Every photo tells a story. Oliver is a master at showing humanity through his lens.",
+          name: "Isabella Moore",
+          title: "Visual Journalist"
+        }
+      ],
+      [
+      {
+        text: "The photos exceeded all our expectations. Every detail was captured beautifully truly timeless memories.",
+        name: "Lana Whitmore",
+        title: "Bride"
+      },
+      {
+        text: "As a designer, I’m very particular, but his work blew me away. Clean, emotional, and perfectly composed.",
+        name: "Elliot Grant",
+        title: "Art Director"
+      },
+      {
+        text: "His ability to turn ordinary moments into powerful visuals is unmatched. I’ll definitely book again!",
+        name: "Maya Jensen",
+        title: "Lifestyle Blogger"
+      }
+    ]];
+
+    function showTestimonials(index) {
+      const container = document.getElementById('testimonialContainer');
+      container.innerHTML = '';
+
+      testimonials[index].forEach((testimonial, i) => {
+        const tallClass = i === 1 ? 'tall-content' : ''; // tengah lebih tinggi
+        container.innerHTML += `
+          <div class="testimonial-card">
+            <div class="testimonial-content ${tallClass}">
+              <p>"${testimonial.text}"</p>
+              <strong>${testimonial.name},</strong>
+              <div class="job-title">${testimonial.title}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      // handle indikator aktif
+      document.querySelectorAll('.indicator div').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+    }
+
+    // Load pertama
+    showTestimonials(0);
+  </script>
+
+<script>
+    function toggleSection(section) {
+      const isOpen = section.classList.contains("open");
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("open"));
+      if (!isOpen) {
+        section.classList.add("open");
+      }
+    }
+  </script>
+  </body>
+  </html>
